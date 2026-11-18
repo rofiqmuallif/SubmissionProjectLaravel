@@ -1,33 +1,52 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MahasiswaController;
-use App\Http\Controllers\ProductController;
-
 use App\Http\Controllers\JurusanController;
-Route::get('/jurusan', [JurusanController::class, 'index']); 
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\ProductController;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/jurusan/{id}', [JurusanController::class, 'show']); 
+Route::get('/matakuliah', [MatakuliahController::class, 'index'])
+    ->name('matakuliah.index');
 
+Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])
+    ->name('matakuliah.create');
+
+Route::get('/matakuliah/{matakuliah}', [MatakuliahController::class, 'show'])
+    ->name('matakuliah.show');
+
+Route::post('/matakuliah', [MatakuliahController::class, 'store'])
+    ->name('matakuliah.store');
+
+Route::view('/', 'welcome');
+
+Route::get('/jurusan', [JurusanController::class, 'index'])
+    ->name('jurusan.index');
+
+Route::get('/jurusan/create', [JurusanController::class, 'create'])
+    ->name('jurusan.create');
+
+Route::post('/jurusan', [JurusanController::class, 'store'])
+    ->name('jurusan.store');
 
 Route::get('/mahasiswa', function () {
     return view('mahasiswa');
 });
 
 Route::get('/hello', function () {
-    return "HALLO LARAVEL 13!";
+    return 'HALLO LARAVEL 13!';
 });
 
-Route::get('/dikadalin', function() {
-    return "JANGAN LUPAA BELI MODUL MOBILE AND WEB SERVICE YG AWALNYA 50 RIBU DISKOUND 20% JADI HANYA 400 RIBU SAJAA";
+Route::get('/dikadalin', function () {
+    return 'JANGAN LUPAA BELI MODUL MOBILE AND WEB SERVICE YG AWALNYA 50 RIBU DISKOUND 20% JADI HANYA 400 RIBU SAJAA';
 });
 
-Route::get('/halo', function() {
-    return "Halo, selamat datang di Laravel 13!";
+Route::get('/halo', function () {
+    return 'Halo, selamat datang di Laravel 13!';
 });
 
-Route::get('/waktu', 
-    fn () => now()->format('d-m-Y H:i:s')       
+Route::get('/waktu',
+    fn () => now()->format('d-m-Y H:i:s')
 );
 
 Route::get('profil/{nama}', function (string $nama) {
@@ -76,21 +95,15 @@ Route::fallback(function () {
     return response('Halaman tidak ditemukan (kustom).', 404);
 });
 
-
-
-
 Route::get('/profil', [MahasiswaController::class, 'profil'])->name('mahasiswa.profil');
 Route::get('/mahasiswa', [MahasiswaController::class, 'daftar'])->name('mahasiswa.index');
 Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])->name('mahasiswa.detail');
 
-Route::get('/products',[ProductController::class, 'index']);
+Route::get('/products', [ProductController::class, 'index']);
 
 /*Route::get('/products/{id}',
     function ($id) {
         return 'Produk #' . $id;
     });*/
 
-Route::get('/products/{id}', [ProductController::class,'show']);
-
-
-
+Route::get('/products/{id}', [ProductController::class, 'show']);
