@@ -1,10 +1,15 @@
 <?php
 
+use App\Http\Controllers\BarangController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/barang', [BarangController::class, 'index'])->name('barang.index');
+Route::get('/barang/create', [BarangController::class, 'create'])->name('barang.create');
+Route::post('/barang', [BarangController::class, 'store'])->name('barang.store');
 
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
     ->name('matakuliah.index');
@@ -28,6 +33,14 @@ Route::get('/jurusan/create', [JurusanController::class, 'create'])
 
 Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
+
+Route::get('/jurusan/{jurusan}/edit',
+    [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}',
+    [JurusanController::class, 'update'])
+    ->name('jurusan.update');
 
 Route::get('/mahasiswa', function () {
     return view('mahasiswa');
